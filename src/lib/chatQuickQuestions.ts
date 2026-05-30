@@ -1,0 +1,100 @@
+import type { UserRole } from '@/types';
+
+export type ChatAudience = UserRole | 'guest';
+
+export const CHAT_QUICK_QUESTIONS: Record<ChatAudience, string[]> = {
+  guest: [
+    'What is CoopMS and what can it do?',
+    'How do I register as a new member?',
+    'What demo accounts can I use to login?',
+    'What are the 8 roles in this system?',
+    'How does the loan application process work?',
+    'What is share capital vs savings?',
+    'Tips for cooperative financial literacy?',
+    'What makes a good cooperative member?',
+  ],
+  super_admin: [
+    'How do I manage users and roles?',
+    'How does backup and restore work?',
+    'How do I add or toggle branches?',
+    'What settings should I configure first?',
+    'How do I review system-wide reports?',
+    'Who can access which role dashboards?',
+    'Best practices for coop system security?',
+    'Explain the full membership-to-loan workflow',
+  ],
+  cooperative_manager: [
+    'What applications need my approval today?',
+    'How do I approve or reject membership apps?',
+    'How do I approve loans and transactions?',
+    'What is on the manager dashboard?',
+    'How do I schedule cooperative activities?',
+    'Explain pending pipeline items',
+    'How do loans and savings connect?',
+    'Manager reporting tips',
+  ],
+  membership_officer: [
+    'How do I register a new member?',
+    'How do I review membership applications?',
+    'How do I update member records?',
+    'What member statuses exist?',
+    'How to forward apps to the manager?',
+    'Explain pending member Gina & Jose demo data',
+    'What documents should members prepare?',
+    'Membership officer daily checklist',
+  ],
+  loan_officer: [
+    'How do I process loan applications?',
+    'When should I recommend a loan to manager?',
+    'How do I record loan repayments?',
+    'How do I edit or delete a repayment?',
+    'Explain loan statuses (pending to paid)',
+    'How to check loan balances?',
+    'What is a healthy loan portfolio?',
+    'Loan officer workflow steps',
+  ],
+  cashier: [
+    'How do I receive member payments?',
+    'How do I record deposits and withdrawals?',
+    'How do I disburse an approved loan?',
+    'Where are daily collections?',
+    'How do I print or view receipts?',
+    'What transactions need manager approval?',
+    'Cash handling best practices',
+    'Explain transaction types in CoopMS',
+  ],
+  accountant: [
+    'How do I view cooperative finances?',
+    'How do budgets and spending work?',
+    'How to read income & expense reports?',
+    'How do member statements work?',
+    'Explain the accountant dashboard',
+    'Financial reporting for cooperatives',
+    'What is loan portfolio in reports?',
+    'Month-end accounting checklist',
+  ],
+  auditor: [
+    'How do I review audit records?',
+    'How to check transaction compliance?',
+    'Where are system audit logs?',
+    'What should I flag as non-compliant?',
+    'Explain the auditor dashboard',
+    'Cooperative audit best practices',
+    'How are user actions logged?',
+    'Internal control tips for coops',
+  ],
+  member: [
+    'How do I apply for a loan?',
+    'How do I check my savings balance?',
+    'What is share capital in my account?',
+    'How do I download my statement?',
+    'Where are cooperative announcements?',
+    'How do I update my profile?',
+    'Explain my active loans demo data',
+    'Tips to grow my coop savings',
+  ],
+};
+
+export function getChatAudience(role: UserRole | null): ChatAudience {
+  return role ?? 'guest';
+}
