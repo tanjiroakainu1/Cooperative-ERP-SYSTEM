@@ -1,6 +1,6 @@
 import type { Connect, Plugin } from 'vite';
 import type { IncomingMessage, ServerResponse } from 'http';
-import { proxyCoopPilotChat, readCoopPilotEnv } from './cooppilot-core';
+import { proxyCoopPilotChat, readCoopPilotEnv } from './api/_lib/cooppilot-core';
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {

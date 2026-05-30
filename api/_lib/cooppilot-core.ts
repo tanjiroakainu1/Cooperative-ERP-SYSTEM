@@ -38,7 +38,7 @@ export async function proxyCoopPilotChat(
       contentType: 'application/json',
       body: JSON.stringify({
         error:
-          'CoopPilot is not configured. Set OPENROUTER_API_KEY in .env (local) or Vercel Project Settings → Environment Variables.',
+          'CoopPilot is not configured. Add OPENROUTER_API_KEY in Vercel Project Settings → Environment Variables, then redeploy.',
       }),
     };
   }
@@ -49,7 +49,7 @@ export async function proxyCoopPilotChat(
       headers: {
         Authorization: `Bearer ${env.apiKey}`,
         'Content-Type': 'application/json',
-        'HTTP-Referer': env.referer ?? 'https://cooperative-management-system.vercel.app',
+        'HTTP-Referer': env.referer ?? 'https://cooperative-erp-system.vercel.app',
         'X-Title': env.title ?? 'Cooperative Management System',
       },
       body: JSON.stringify({

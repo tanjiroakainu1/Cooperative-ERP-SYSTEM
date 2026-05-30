@@ -29,7 +29,7 @@ function loadEnvFile() {
 loadEnvFile();
 
 const { proxyCoopPilotChat, readCoopPilotEnv } = await import(
-  pathToFileURL(resolve(root, 'cooppilot-core.ts')).href
+  pathToFileURL(resolve(root, 'api/_lib/cooppilot-core.ts')).href
 );
 
 const env = readCoopPilotEnv();

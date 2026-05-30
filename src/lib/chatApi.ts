@@ -5,7 +5,13 @@ export interface ChatMessage {
 
 interface ChatCompletionResponse {
   choices?: { message?: { content?: string } }[];
-  error?: { message?: string };
+  error?: string | { message?: string };
+}
+
+function errorFromPayload(data: ChatCompletionResponse, fallback: string): string {
+  if (typeof data.error === 'string') return data.error;
+  if (data.error?.message) return data.error.message;
+  return fallback;
 }
 
 export async function sendCoopPilotMessage(messages: ChatMessage[]): Promise<string> {
@@ -15,10 +21,21 @@ export async function sendCoopPilotMessage(messages: ChatMessage[]): Promise<str
     body: JSON.stringify({ messages }),
   });
 
-  const data = (await res.json()) as ChatCompletionResponse;
+  const raw = await res.text();
+  let data: ChatCompletionResponse;
+
+  try {
+    data = JSON.parse(raw) as ChatCompletionResponse;
+  } catch {
+    throw new Error(
+      'CoopPilot is temporarily unavailable. Please try again in a moment.',
+    );
+  }
 
   if (!res.ok) {
-    throw new Error('CoopPilot is temporarily unavailable. Please try again in a moment.');
+    throw new Error(
+      errorFromPayload(data, 'CoopPilot is temporarily unavailable. Please try again in a moment.'),
+    );
   }
 
   const reply = data.choices?.[0]?.message?.content?.trim();
