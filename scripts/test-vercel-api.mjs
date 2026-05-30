@@ -28,7 +28,7 @@ function loadEnvFile() {
 
 loadEnvFile();
 
-const handler = (await import(pathToFileURL(resolve(root, 'api/cooppilot/chat.ts')).href)).default;
+const handler = (await import(pathToFileURL(resolve(root, 'api/cooppilot/chat.js')).href)).default;
 
 function mockRes() {
   let statusCode = 200;
